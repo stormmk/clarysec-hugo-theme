@@ -1,0 +1,143 @@
+{{ define "main" }}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <!-- Tag Header -->
+  <header class="text-center mb-16">
+    <div class="inline-flex items-center px-4 py-2 bg-sky-100 text-sky-800 rounded-full text-sm font-medium mb-6">
+      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+      </svg>
+      {{ .Title }}
+    </div>
+    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+      Articles tagged with "{{ .Title }}"
+    </h1>
+    <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+      {{ if .Description }}
+        {{ .Description }}
+      {{ else }}
+        Exploring topics related to {{ .Title | lower }}
+      {{ end }}
+    </p>
+    <div class="mt-6">
+      <span class="inline-flex items-center px-4 py-2 bg-slate-100 text-slate-700 rounded-full text-sm font-medium">
+        {{ .Pages | len }} {{ if eq (.Pages | len) 1 }}article{{ else }}articles{{ end }}
+      </span>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <nav class="mb-8" aria-label="Breadcrumb">
+    <ol class="flex items-center space-x-2 text-sm text-slate-600">
+      <li><a href="{{ .Site.BaseURL }}" class="hover:text-sky-600 transition-colors">Home</a></li>
+      <li><span class="mx-2">/</span></li>
+      <li><a href="{{ "/tags/" | relURL }}" class="hover:text-sky-600 transition-colors">Tags</a></li>
+      <li><span class="mx-2">/</span></li>
+      <li class="text-slate-900 font-medium">{{ .Title }}</li>
+    </ol>
+  </nav>
+
+  <!-- Articles Grid -->
+  {{ if .Pages }}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+    {{ range .Pages }}
+    <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+      {{ if .Params.featured_image }}
+      <a href="{{ .Permalink }}" class="block">
+        <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-48 object-cover">
+      </a>
+      {{ end }}
+      
+      <div class="p-6">
+        <!-- Categories -->
+        {{ if .Params.categories }}
+        <div class="flex flex-wrap gap-2 mb-3">
+          {{ range first 2 .Params.categories }}
+          <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-slate-100 text-slate-600">
+            <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="no-underline">{{ . }}</a>
+          </span>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        <h2 class="text-xl font-semibold text-slate-900 mb-3">
+          <a href="{{ .Permalink }}" class="hover:text-sky-600 transition-colors no-underline">{{ .Title }}</a>
+        </h2>
+        
+        <p class="text-slate-600 mb-4 line-clamp-3">{{ .Summary }}</p>
+        
+        <div class="flex items-center justify-between text-sm text-slate-500 mb-4">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          {{ if .Params.readTime }}
+          <span>{{ .Params.readTime }} min read</span>
+          {{ end }}
+        </div>
+        
+        <!-- Other Tags -->
+        {{ if .Params.tags }}
+        <div class="flex flex-wrap gap-1">
+          {{ range .Params.tags }}
+          {{ if ne . $.Title }}
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-sky-50 text-sky-700">
+            <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="no-underline">{{ . }}</a>
+          </span>
+          {{ else }}
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-800 font-medium">
+            {{ . }}
+          </span>
+          {{ end }}
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+
+  <!-- Related Tags -->
+  {{ $relatedTags := slice }}
+  {{ range .Pages }}
+    {{ range .Params.tags }}
+      {{ if ne . $.Title }}
+        {{ $relatedTags = $relatedTags | append . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  
+  {{ if $relatedTags }}
+  <section class="bg-slate-50 rounded-lg p-8">
+    <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Related Tags</h2>
+    <div class="flex flex-wrap justify-center gap-3">
+      {{ range ($relatedTags | uniq | first 10) }}
+      {{ $tagData := index $.Site.Taxonomies.tags (. | urlize) }}
+      {{ if $tagData }}
+      <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="inline-flex items-center px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-700 transition-colors no-underline">
+        <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+        </svg>
+        {{ . }}
+        <span class="ml-2 text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">{{ $tagData.Count }}</span>
+      </a>
+      {{ end }}
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ else }}
+  <!-- No Posts -->
+  <div class="text-center py-16">
+    <svg class="mx-auto h-24 w-24 text-slate-400 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+    </svg>
+    <h2 class="text-2xl font-semibold text-slate-900 mb-2">No articles with this tag yet</h2>
+    <p class="text-slate-600 mb-6">Check back soon for new content!</p>
+    <a href="{{ "/posts/" | relURL }}" class="inline-flex items-center px-6 py-3 bg-sky-600 text-white font-medium rounded-lg hover:bg-sky-700 transition-colors no-underline">
+      Browse All Posts
+      <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </a>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

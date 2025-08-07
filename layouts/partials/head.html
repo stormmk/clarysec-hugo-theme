@@ -1,0 +1,251 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Title -->
+  <title>
+    {{ if eq .Title .Site.Title }}
+      {{ .Site.Title }} - {{ .Site.Params.tagline | default "Cybersecurity Compliance Made Simple" }}
+    {{ else }}
+      {{ .Title }} - {{ .Site.Title }}
+    {{ end }}
+  </title>
+  
+  <!-- Meta Description -->
+  {{ if .Description }}
+  <meta name="description" content="{{ .Description }}">
+  {{ else if .Summary }}
+  <meta name="description" content="{{ .Summary | truncate 160 }}">
+  {{ else }}
+  <meta name="description" content="{{ .Site.Params.description | default "Expert cybersecurity compliance insights, ISO 27001 guidance, and risk management best practices." }}">
+  {{ end }}
+  
+  <!-- Keywords -->
+  {{ if .Params.tags }}
+  <meta name="keywords" content="{{ delimit .Params.tags ", " }}">
+  {{ else }}
+  <meta name="keywords" content="cybersecurity, compliance, ISO 27001, NIST, GDPR, risk management, information security">
+  {{ end }}
+  
+  <!-- Author -->
+  {{ if .Params.author }}
+  <meta name="author" content="{{ .Params.author }}">
+  {{ else }}
+  <meta name="author" content="{{ .Site.Params.author | default "Clarysec" }}">
+  {{ end }}
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="{{ .Permalink }}">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{ if .Params.featured_image }}
+  <meta property="og:image" content="{{ .Params.featured_image | absURL }}">
+  {{ else }}
+  <meta property="og:image" content="{{ .Site.Params.default_image | default "/images/og-default.jpg" | absURL }}">
+  {{ end }}
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="{{ .Permalink }}">
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{ if .Params.featured_image }}
+  <meta name="twitter:image" content="{{ .Params.featured_image | absURL }}">
+  {{ else }}
+  <meta name="twitter:image" content="{{ .Site.Params.default_image | default "/images/og-default.jpg" | absURL }}">
+  {{ end }}
+  {{ if .Site.Params.twitter }}
+  <meta name="twitter:site" content="@{{ .Site.Params.twitter }}">
+  {{ end }}
+  
+  <!-- Article metadata -->
+  {{ if .IsPage }}
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{ if .Lastmod }}
+  <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{ end }}
+  {{ if .Params.author }}
+  <meta property="article:author" content="{{ .Params.author }}">
+  {{ end }}
+  {{ range .Params.categories }}
+  <meta property="article:section" content="{{ . }}">
+  {{ end }}
+  {{ range .Params.tags }}
+  <meta property="article:tag" content="{{ . }}">
+  {{ end }}
+  {{ end }}
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ .Site.BaseURL }}favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ .Site.BaseURL }}apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ .Site.BaseURL }}favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ .Site.BaseURL }}favicon-16x16.png">
+  
+  <!-- RSS Feed -->
+  {{ with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
+  {{ end }}
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  
+  <!-- Custom CSS -->
+  <style>
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .prose {
+      color: #334155;
+      max-width: none;
+    }
+    
+    .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+      color: #0f172a;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .prose h1 { font-size: 2.25rem; line-height: 2.5rem; }
+    .prose h2 { font-size: 1.875rem; line-height: 2.25rem; }
+    .prose h3 { font-size: 1.5rem; line-height: 2rem; }
+    .prose h4 { font-size: 1.25rem; line-height: 1.75rem; }
+    
+    .prose p, .prose li {
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+    
+    .prose a {
+      color: #0284c7;
+      text-decoration: none;
+    }
+    
+    .prose a:hover {
+      text-decoration: underline;
+    }
+    
+    .prose ul, .prose ol {
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+    }
+    
+    .prose li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .prose blockquote {
+      border-left: 4px solid #0284c7;
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: #64748b;
+    }
+    
+    .prose code {
+      background-color: #f1f5f9;
+      color: #0284c7;
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+    }
+    
+    .prose pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    
+    .prose pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    
+    .prose img {
+      border-radius: 0.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+    }
+    
+    .prose th, .prose td {
+      border: 1px solid #e2e8f0;
+      padding: 0.75rem;
+      text-align: left;
+    }
+    
+    .prose th {
+      background-color: #f8fafc;
+      font-weight: 600;
+    }
+  </style>
+  
+  <!-- JSON-LD Structured Data -->
+  {{ if .IsPage }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{ .Title }}",
+    "description": "{{ if .Description }}{{ .Description }}{{ else }}{{ .Summary | truncate 160 }}{{ end }}",
+    "image": "{{ if .Params.featured_image }}{{ .Params.featured_image | absURL }}{{ else }}{{ .Site.Params.default_image | default "/images/og-default.jpg" | absURL }}{{ end }}",
+    "author": {
+      "@type": "Person",
+      "name": "{{ .Params.author | default .Site.Params.author | default "Clarysec" }}"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{ .Site.Title }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ .Site.BaseURL }}images/logo.png"
+      }
+    },
+    "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+    {{ if .Lastmod }}
+    "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
+    {{ end }}
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ .Permalink }}"
+    }
+  }
+  </script>
+  {{ else }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ .Site.Title }}",
+    "url": "{{ .Site.BaseURL }}",
+    "description": "{{ .Site.Params.description }}",
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{ .Site.Title }}"
+    }
+  }
+  </script>
+  {{ end }}
+</head>

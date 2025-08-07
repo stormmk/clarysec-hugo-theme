@@ -1,0 +1,115 @@
+baseURL = "https://blog.clarysec.com"
+languageCode = "en-us"
+title = "Clarysec Blog"
+theme = "clarysec"
+
+# Pagination
+paginate = 6
+
+# Enable syntax highlighting
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "github"
+    lineNos = true
+    tabWidth = 2
+
+# Site parameters
+[params]
+  description = "Expert cybersecurity compliance insights, practical guidance, and industry best practices to help organizations build robust security programs."
+  tagline = "Cybersecurity Compliance Made Simple"
+  author = "Clarysec"
+  default_image = "/images/og-default.jpg"
+  
+  # Social media
+  [params.social]
+    twitter = "https://twitter.com/clarysec"
+    linkedin = "https://linkedin.com/company/clarysec"
+    github = "https://github.com/clarysec"
+
+# Menu configuration
+[menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "Home"
+    url = "/"
+    weight = 10
+  
+  [[menu.main]]
+    identifier = "blog"
+    name = "Blog"
+    url = "/posts/"
+    weight = 20
+  
+  [[menu.main]]
+    identifier = "categories"
+    name = "Categories"
+    url = "/categories/"
+    weight = 30
+  
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 40
+  
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 50
+
+# Taxonomies
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+# Output formats
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+# RSS configuration
+[outputFormats]
+  [outputFormats.RSS]
+    mediatype = "application/rss+xml"
+    baseName = "feed"
+
+# Security
+[security]
+  [security.funcs]
+    getenv = ["^HUGO_", "^CI$"]
+
+# Related content
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = false
+  
+  [[related.indices]]
+    name = "keywords"
+    weight = 100
+  
+  [[related.indices]]
+    name = "tags"
+    weight = 80
+  
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+# Content configuration
+[frontmatter]
+  date = ["date", "publishDate", "lastmod"]
+  lastmod = ["lastmod", ":git", "date", "publishDate"]
+  publishDate = ["publishDate", "date"]
+  expiryDate = ["expiryDate"]

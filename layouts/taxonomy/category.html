@@ -1,0 +1,117 @@
+{{ define "main" }}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <!-- Category Header -->
+  <header class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+      {{ .Title }}
+    </h1>
+    <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+      {{ if .Description }}
+        {{ .Description }}
+      {{ else }}
+        Articles about {{ .Title | lower }}
+      {{ end }}
+    </p>
+    <div class="mt-6">
+      <span class="inline-flex items-center px-4 py-2 bg-sky-100 text-sky-800 rounded-full text-sm font-medium">
+        {{ .Pages | len }} {{ if eq (.Pages | len) 1 }}article{{ else }}articles{{ end }}
+      </span>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <nav class="mb-8" aria-label="Breadcrumb">
+    <ol class="flex items-center space-x-2 text-sm text-slate-600">
+      <li><a href="{{ .Site.BaseURL }}" class="hover:text-sky-600 transition-colors">Home</a></li>
+      <li><span class="mx-2">/</span></li>
+      <li><a href="{{ "/categories/" | relURL }}" class="hover:text-sky-600 transition-colors">Categories</a></li>
+      <li><span class="mx-2">/</span></li>
+      <li class="text-slate-900 font-medium">{{ .Title }}</li>
+    </ol>
+  </nav>
+
+  <!-- Articles Grid -->
+  {{ if .Pages }}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+    {{ range .Pages }}
+    <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+      {{ if .Params.featured_image }}
+      <a href="{{ .Permalink }}" class="block">
+        <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-48 object-cover">
+      </a>
+      {{ end }}
+      
+      <div class="p-6">
+        <!-- Additional Categories -->
+        {{ if .Params.categories }}
+        <div class="flex flex-wrap gap-2 mb-3">
+          {{ range .Params.categories }}
+          {{ if ne . $.Title }}
+          <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-slate-100 text-slate-600">
+            <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="no-underline">{{ . }}</a>
+          </span>
+          {{ end }}
+          {{ end }}
+        </div>
+        {{ end }}
+
+        <h2 class="text-xl font-semibold text-slate-900 mb-3">
+          <a href="{{ .Permalink }}" class="hover:text-sky-600 transition-colors no-underline">{{ .Title }}</a>
+        </h2>
+        
+        <p class="text-slate-600 mb-4 line-clamp-3">{{ .Summary }}</p>
+        
+        <div class="flex items-center justify-between text-sm text-slate-500 mb-4">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          {{ if .Params.readTime }}
+          <span>{{ .Params.readTime }} min read</span>
+          {{ end }}
+        </div>
+        
+        {{ if .Params.tags }}
+        <div class="flex flex-wrap gap-1">
+          {{ range first 3 .Params.tags }}
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-sky-50 text-sky-700">
+            <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="no-underline">{{ . }}</a>
+          </span>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+
+  <!-- Other Categories -->
+  <section class="bg-slate-50 rounded-lg p-8">
+    <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Explore Other Categories</h2>
+    <div class="flex flex-wrap justify-center gap-3">
+      {{ range .Site.Taxonomies.categories.Alphabetical }}
+      {{ if ne .Name $.Title }}
+      <a href="{{ .Page.Permalink }}" class="inline-flex items-center px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-700 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-700 transition-colors no-underline">
+        {{ .Name }}
+        <span class="ml-2 text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">{{ .Count }}</span>
+      </a>
+      {{ end }}
+      {{ end }}
+    </div>
+  </section>
+
+  {{ else }}
+  <!-- No Posts -->
+  <div class="text-center py-16">
+    <svg class="mx-auto h-24 w-24 text-slate-400 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+    </svg>
+    <h2 class="text-2xl font-semibold text-slate-900 mb-2">No articles in this category yet</h2>
+    <p class="text-slate-600 mb-6">Check back soon for new content!</p>
+    <a href="{{ "/posts/" | relURL }}" class="inline-flex items-center px-6 py-3 bg-sky-600 text-white font-medium rounded-lg hover:bg-sky-700 transition-colors no-underline">
+      Browse All Posts
+      <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </a>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

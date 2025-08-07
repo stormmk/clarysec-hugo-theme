@@ -1,0 +1,140 @@
+{{ define "main" }}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <!-- Page Header -->
+  <header class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+      {{ if eq .Kind "taxonomy" }}
+        {{ .Title }}
+      {{ else if eq .Kind "section" }}
+        {{ .Title }}
+      {{ else }}
+        Blog
+      {{ end }}
+    </h1>
+    
+    {{ if .Description }}
+    <p class="text-xl text-slate-600 max-w-3xl mx-auto">{{ .Description }}</p>
+    {{ else if eq .Kind "section" }}
+    <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+      Stay informed with the latest insights on cybersecurity compliance, ISO 27001, and best practices.
+    </p>
+    {{ end }}
+  </header>
+
+  <!-- Articles Grid -->
+  {{ if .Pages }}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+    {{ range .Pages }}
+    <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+      {{ if .Params.featured_image }}
+      <a href="{{ .Permalink }}" class="block">
+        <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-48 object-cover">
+      </a>
+      {{ end }}
+      
+      <div class="p-6">
+        <!-- Categories -->
+        {{ if .Params.categories }}
+        <div class="flex flex-wrap gap-2 mb-3">
+          {{ range first 2 .Params.categories }}
+          <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-sky-100 text-sky-800">
+            {{ . }}
+          </span>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        <h2 class="text-xl font-semibold text-slate-900 mb-3">
+          <a href="{{ .Permalink }}" class="hover:text-sky-600 transition-colors no-underline">{{ .Title }}</a>
+        </h2>
+        
+        <p class="text-slate-600 mb-4 line-clamp-3">{{ .Summary }}</p>
+        
+        <div class="flex items-center justify-between text-sm text-slate-500">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          {{ if .Params.readTime }}
+          <span>{{ .Params.readTime }} min read</span>
+          {{ end }}
+        </div>
+        
+        {{ if .Params.tags }}
+        <div class="flex flex-wrap gap-1 mt-4">
+          {{ range first 3 .Params.tags }}
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
+            {{ . }}
+          </span>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+
+  <!-- Pagination -->
+  {{ if .Paginator }}
+  {{ if gt .Paginator.TotalPages 1 }}
+  <nav class="flex justify-center" aria-label="Pagination">
+    <div class="flex items-center space-x-2">
+      {{ if .Paginator.HasPrev }}
+      <a href="{{ .Paginator.Prev.URL }}" class="inline-flex items-center px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 transition-colors">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Previous
+      </a>
+      {{ end }}
+
+      {{ range .Paginator.Pagers }}
+      {{ if eq . $.Paginator }}
+      <span class="inline-flex items-center px-4 py-2 border border-sky-600 rounded-md text-sm font-medium text-white bg-sky-600">
+        {{ .PageNumber }}
+      </span>
+      {{ else }}
+      <a href="{{ .URL }}" class="inline-flex items-center px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 transition-colors">
+        {{ .PageNumber }}
+      </a>
+      {{ end }}
+      {{ end }}
+
+      {{ if .Paginator.HasNext }}
+      <a href="{{ .Paginator.Next.URL }}" class="inline-flex items-center px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 transition-colors">
+        Next
+        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </a>
+      {{ end }}
+    </div>
+  </nav>
+  {{ end }}
+  {{ end }}
+
+  {{ else }}
+  <!-- No Posts -->
+  <div class="text-center py-16">
+    <svg class="mx-auto h-24 w-24 text-slate-400 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+    </svg>
+    <h2 class="text-2xl font-semibold text-slate-900 mb-2">No posts found</h2>
+    <p class="text-slate-600">Check back soon for new content!</p>
+  </div>
+  {{ end }}
+</div>
+
+<!-- Call to Action -->
+<section class="bg-gradient-to-r from-sky-600 to-sky-800 text-white py-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-bold mb-6">Ready to Secure Your Organization?</h2>
+    <p class="text-xl text-sky-100 mb-8 max-w-2xl mx-auto">
+      Get expert-developed compliance toolkits that accelerate your path to certification.
+    </p>
+    <a href="{{ .Site.BaseURL }}products/" class="inline-flex items-center px-8 py-4 bg-white text-sky-600 font-bold text-lg rounded-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 no-underline">
+      Explore Our Toolkits
+      <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </a>
+  </div>
+</section>
+{{ end }}
