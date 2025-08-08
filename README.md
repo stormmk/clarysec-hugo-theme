@@ -1,6 +1,10 @@
 # Clarysec Hugo Theme
 
-A professional, modern Hugo theme designed specifically for cybersecurity compliance content, featuring clean design, responsive layout, and SEO optimization.
+A professional, modern Hugo theme designed specifically for cybersecurity compliance content. Clean, responsive design with a focus on readability and SEO optimization.
+
+![Clarysec Hugo Theme](https://img.shields.io/badge/Hugo-Theme-blue.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Hugo Version](https://img.shields.io/badge/Hugo-%3E%3D0.41.0-blue.svg)
 
 ## Features
 
@@ -43,10 +47,10 @@ cd my-blog
 
 ```bash
 # As a Git submodule (recommended)
-git submodule add https://github.com/clarysec/hugo-theme.git themes/clarysec
+git submodule add https://github.com/clarysec/clarysec-hugo-theme.git themes/clarysec
 
 # Or clone directly
-git clone https://github.com/clarysec/hugo-theme.git themes/clarysec
+git clone https://github.com/clarysec/clarysec-hugo-theme.git themes/clarysec
 ```
 
 ### 4. Configure Your Site
@@ -248,8 +252,8 @@ hugo --minify
 
 ```bash
 # Clone the theme repository
-git clone https://github.com/clarysec/hugo-theme.git
-cd hugo-theme
+git clone https://github.com/clarysec/clarysec-hugo-theme.git
+cd clarysec-hugo-theme
 
 # Make your changes and test
 hugo server --source exampleSite --themesDir ../.. --theme clarysec
